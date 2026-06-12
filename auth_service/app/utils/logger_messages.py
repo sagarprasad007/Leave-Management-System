@@ -1,0 +1,8 @@
+DB_INITIALIZED = "In-memory database initialized with predefined users."
+SERVICE_REGISTERED = "Auth service registered in Consul: {address}:{port}."
+SERVICE_DEREGISTERED = "Auth service deregistered from Consul."
+LOGIN_ATTEMPT = "Login attempt for email: {email}."
+LOGIN_SUCCESSFUL = "Successful login for user ID: {user_id}."
+USER_CREATED = "New user created: ID={user_id}, Role={role}."
+LEAVE_INIT_TRIGGER = "Triggering leave balance initialization for user ID: {user_id}."
+ERROR_LOG = "Auth service exception: {error_details}."

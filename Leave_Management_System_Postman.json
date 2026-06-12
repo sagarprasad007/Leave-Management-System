@@ -1,0 +1,399 @@
+{
+  "info": {
+    "name": "Leave Management System API",
+    "description": "Postman collection covering all scenarios for the Leave Management System microservices project.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Gateway Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/health",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login as Employee (emp001)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "if(pm.response.code === 200) {",
+              "    pm.globals.set(\"employee_token\", jsonData.data.accessToken);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"employee1@company.com\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/v1/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login as Manager (mgr001)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "if(pm.response.code === 200) {",
+              "    pm.globals.set(\"manager_token\", jsonData.data.accessToken);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"manager1@company.com\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/v1/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Register New Employee",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"new_employee@company.com\",\n  \"password\": \"password123\",\n  \"role\": \"Employee\",\n  \"managerId\": \"mgr001\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/v1/auth/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "View Leave Balances (Employee)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employee_token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8000/api/v1/leaves/balances",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "leaves",
+            "balances"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Apply for Casual Leave (Success)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "if(pm.response.code === 201) {",
+              "    pm.globals.set(\"applied_leave_id\", jsonData.data.leaveId);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employee_token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"leaveType\": \"Casual Leave\",\n  \"startDate\": \"2026-06-09\",\n  \"endDate\": \"2026-06-011\",\n  \"numberOfDays\": 3,\n  \"reason\": \"Family Event\",\n  \"reportingManager\": \"mgr001\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/v1/leaves/apply",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "leaves",
+            "apply"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Apply for Leave - Insufficient Balance (Failure)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employee_token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"leaveType\": \"Casual Leave\",\n  \"startDate\": \"2026-06-10\",\n  \"endDate\": \"2026-06-25\",\n  \"numberOfDays\": 16,\n  \"reason\": \"Long Holiday\",\n  \"reportingManager\": \"mgr001\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/v1/leaves/apply",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "leaves",
+            "apply"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Apply for Leave - Overlapping Dates (Failure)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employee_token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"leaveType\": \"Sick Leave\",\n  \"startDate\": \"2026-06-09\",\n  \"endDate\": \"2026-06-09\",\n  \"numberOfDays\": 1,\n  \"reason\": \"Medical checkup\",\n  \"reportingManager\": \"mgr001\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/v1/leaves/apply",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "leaves",
+            "apply"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "View Pending Leave Requests (Manager)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{manager_token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8000/api/v1/leaves/pending",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "leaves",
+            "pending"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Approve Leave Request",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{manager_token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Approved\",\n  \"comments\": \"Approved, please wrap your pending tasks.\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/v1/leaves/approve/{{applied_leave_id}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "leaves",
+            "approve",
+            "{{applied_leave_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "View Leave History (Employee)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employee_token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8000/api/v1/leaves/history",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "leaves",
+            "history"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

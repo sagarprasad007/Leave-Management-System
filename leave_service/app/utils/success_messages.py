@@ -1,0 +1,7 @@
+BALANCES_INITIALIZED = "Leave balances initialized successfully for user '{user_id}'."
+BALANCES_RETRIEVED = "Leave balances retrieved successfully."
+LEAVE_APPLIED = "Leave request applied successfully."
+LEAVE_APPROVED = "Leave request approved successfully."
+LEAVE_REJECTED = "Leave request rejected successfully."
+HISTORY_RETRIEVED = "Leave history retrieved successfully."
+HEALTH_CHECK_OK = "Leave service is healthy."

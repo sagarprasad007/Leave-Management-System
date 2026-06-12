@@ -1,0 +1,6 @@
+STARTING_GATEWAY = "Starting API Gateway on port {port}."
+CONSUL_LOOKUP = "Querying Consul for service: {service_name}."
+CONSUL_RESOLVED = "Consul resolved service '{service_name}' to {address}:{port}."
+CIRCUIT_STATE = "Circuit Breaker for service '{service_name}' changed state to: {state}."
+REQUEST_FORWARD = "Forwarding request: {method} {url} with correlation-ID: {correlation_id}."
+GATEWAY_EXCEPTION = "Gateway exception intercepted: {error_details}."

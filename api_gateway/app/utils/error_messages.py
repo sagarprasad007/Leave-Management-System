@@ -1,0 +1,8 @@
+UNAUTHORIZED_ACCESS = "Missing or invalid authorization header."
+TOKEN_EXPIRED = "Authorization token has expired."
+TOKEN_INVALID = "Authorization token is invalid or malformed."
+SERVICE_DOWN = "The requested service '{service_name}' is currently unavailable."
+CIRCUIT_OPEN = "Circuit breaker is OPEN for service '{service_name}'. Request blocked."
+INTERNAL_ERROR = "An internal gateway error occurred."
+CONSUL_ERROR = "Failed to connect to Consul service registry."
+ROUTE_NOT_FOUND = "Path not found in gateway routing table."
