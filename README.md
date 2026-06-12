@@ -6,11 +6,7 @@ This system handles leave application creation, automatic balance checks, date v
 
 ---
 
-## Demo Video
 
-> Click the link below to watch walkthrough and API testing demo:
-
-** https://drive.google.com/file/d/1xKV_xIakCrtC78x77pV6dl0e96oh-nZL/view?usp=sharing **
 
 The demo covers:
 - Starting all 6 microservices using Docker Compose
